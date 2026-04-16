@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Weather App</title>
+    <link rel="preconnect" href="https://api.open-meteo.com" />
+    <link rel="preconnect" href="https://geocoding-api.open-meteo.com" />
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell" data-theme="neutral">
+      <section class="weather-card" aria-live="polite">
+        <div class="weather-card__header">
+          <div>
+            <p class="eyebrow">Local forecast</p>
+            <h1>Current Weather</h1>
+          </div>
+          <button class="ghost-button" id="refresh-button" type="button">
+            Refresh
+          </button>
+        </div>
+
+        <div class="controls">
+          <button class="primary-button" id="location-button" type="button">
+            Use my location
+          </button>
+          <form class="search-form" id="search-form">
+            <label class="sr-only" for="location-input">Search for a city</label>
+            <input
+              id="location-input"
+              name="location"
+              type="text"
+              placeholder="Search city"
+              autocomplete="off"
+            />
+            <button class="ghost-button" type="submit">Search</button>
+          </form>
+        </div>
+
+        <div class="status" id="status" role="status">Choose a location to load weather.</div>
+
+        <section class="weather-display" id="weather-display" hidden>
+          <div class="weather-display__main">
+            <div>
+              <p class="location-name" id="location-name">--</p>
+              <p class="weather-summary" id="weather-summary">--</p>
+            </div>
+            <div class="weather-icon" id="weather-icon" aria-hidden="true">--</div>
+          </div>
+
+          <div class="temperature-row">
+            <p class="temperature" id="temperature">--</p>
+            <p class="feels-like" id="feels-like">Feels like --</p>
+          </div>
+
+          <dl class="weather-meta">
+            <div>
+              <dt>Wind</dt>
+              <dd id="wind-speed">--</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd id="observation-time">--</dd>
+            </div>
+          </dl>
+        </section>
+      </section>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
