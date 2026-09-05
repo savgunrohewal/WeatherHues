@@ -110,4 +110,4 @@ Contributions are welcome! Feel free to fork this repo and submit a pull request
 ---
 
 
-**Made with Love by Savgun kaur rohewal**
+**Made with Love by Savgun kaur rohewal and Jaishal Patel**
